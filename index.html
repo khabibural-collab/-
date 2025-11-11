@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BrainSpace Constructor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- ПАДАЮЩИЕ ИГРУШКИ -->
+    <div class="toy toy-1">🚀</div>
+    <div class="toy toy-2">🎮</div>
+    <div class="toy toy-3">🤖</div>
+    <div class="toy toy-4">🎨</div>
+    <div class="toy toy-5">🏆</div>
+    <div class="toy toy-6">💡</div>
+    <div class="toy toy-7">🎡</div>
+    <div class="toy toy-8">🚗</div>
+    <div class="toy toy-9">🧩</div>
+
+    <nav>
+        <div class="nav-inner">
+            <div class="logo" onclick="go('home')">🎮 BrainSpace</div>
+            <div class="nav-btns">
+                <button class="nav-btn active" onclick="go('home')">🏠 Главная</button>
+                <button class="nav-btn" onclick="go('ideas')">💡 Генератор идей</button>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <div class="page show" id="home">
+            <div class="home">
+                <h1>🎮 BrainSpace</h1>
+                <p>Генератор идей для конструктора</p>
+                <div class="home-grid">
+                    <div class="card card-1" onclick="go('ideas')">
+                        <div class="card-emoji">💡</div>
+                        <div class="card-title">Генератор идей</div>
+                        <div class="card-desc">Случайная идея для сборки</div>
+                    </div>
+                    <div class="card card-2" onclick="alert('🎯 Викторина скоро! Следи за обновлениями!')">
+                        <div class="card-emoji">🎯</div>
+                        <div class="card-title">Викторина</div>
+                        <div class="card-desc">Скоро запустим!</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="page" id="ideas">
+            <div class="ideas-header">
+                <h1>💡 Выбери категорию!</h1>
+                <p style="font-size: 18px; color: #666; margin-top: 10px;">Получи случайную идею для сборки</p>
+            </div>
+            <div class="ideas-grid">
+                <button class="idea-btn cat1" onclick="openIdea('transport')">
+                    <span class="idea-btn-emoji">🚗</span>
+                    <span style="position: relative; z-index: 1;">Транспорт</span>
+                </button>
+                <button class="idea-btn cat2" onclick="openIdea('buildings')">
+                    <span class="idea-btn-emoji">🏗️</span>
+                    <span style="position: relative; z-index: 1;">Строения</span>
+                </button>
+                <button class="idea-btn cat3" onclick="openIdea('robots')">
+                    <span class="idea-btn-emoji">🤖</span>
+                    <span style="position: relative; z-index: 1;">Роботы</span>
+                </button>
+                <button class="idea-btn cat4" onclick="openIdea('animals')">
+                    <span class="idea-btn-emoji">🐾</span>
+                    <span style="position: relative; z-index: 1;">Животные</span>
+                </button>
+                <button class="idea-btn cat5" onclick="openIdea('fantasy')">
+                    <span class="idea-btn-emoji">🎡</span>
+                    <span style="position: relative; z-index: 1;">Фантазия</span>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="modal" id="modal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div class="modal-title" id="modalTitle">💡</div>
+                <button class="modal-close" onclick="closeIdea()">✕</button>
+            </div>
+            <div class="idea-big-emoji" id="ideaEmoji">🎮</div>
+            <div class="idea-big-name" id="ideaName">Идея</div>
+            <div class="idea-big-desc" id="ideaDesc">Описание</div>
+            <div class="modal-buttons">
+                <button class="modal-btn" onclick="nextIdea()">🎲 Ещё идея!</button>
+                <button class="modal-btn close" onclick="closeIdea()">Закрыть</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
